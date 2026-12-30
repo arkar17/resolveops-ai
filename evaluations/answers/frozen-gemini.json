@@ -1,0 +1,26 @@
+{
+  "dataset": "answers-dev-v1",
+  "model": "gemini-helium",
+  "prompt_version": "policy-answer/v1",
+  "smoke": [
+    "answer-threshold",
+    "none-parking",
+    "conflict-lamp"
+  ],
+  "max_requests": 3,
+  "max_usd": 0,
+  "judged_by": {
+    "evaluations/answers/dev-cases.json": "1dd589caf847a9edc38b0d72e562d4a9a6cc4d57df85988eb11c014d94d2fd01",
+    "evaluations/answers/answer_eval.py": "a7f27f90119e7495f4f7a7d5b38f567410f9b4a6488842e9fd79847519decc26",
+    "evaluations/answers/free_eval.py": "f4f9d1b22e967daafa47e0b348552fe817c0e88f497cbd2ef3315fb079054205",
+    "evaluations/answers/spend_ledger.py": "dc6814ea0571245b434a9e1a5be0f24461c56fc98ac05e018fecce7e0d8ab193",
+    "apps/api/src/resolveops_api/answers.py": "290bae10c76bea1f36fda89b41e63e232b03ba3e403247410a85c0da96a35dab",
+    "apps/api/src/resolveops_api/answering.py": "b2b51dacbc1eccadebb15fd8d68738dc1f098b0b923008338083560a63552a4b",
+    "apps/api/src/resolveops_api/gemini_provider.py": "a8eccf74a890a06c8fa1507a687ad5ed3154904f6dfab142cd05448678ba7452"
+  },
+  "requests": {
+    "answer-threshold": "81c3ac921564525d68026f29b65f899fd25952bb7e1ddc6e6409da08922d4221",
+    "none-parking": "9d3151f7e0a0618fce505ab659772a09a2cd42c442525f85c8985c5bbcf754f4",
+    "conflict-lamp": "f914d7bcb01bfac8c937012bb89be7a7e45c1758230a6a448f9ebf33b1161f56"
+  }
+}

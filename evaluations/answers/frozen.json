@@ -1,0 +1,44 @@
+{
+  "dataset": "answers-dev-v1",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "policy-answer/v1",
+  "repeats": 3,
+  "smoke": [
+    "answer-threshold",
+    "none-parking",
+    "conflict-lamp"
+  ],
+  "max_requests": 63,
+  "max_usd": 0.2,
+  "judged_by": {
+    "evaluations/answers/dev-cases.json": "1dd589caf847a9edc38b0d72e562d4a9a6cc4d57df85988eb11c014d94d2fd01",
+    "evaluations/answers/answer_eval.py": "5ac15e447eaa819667d700da49ea6a3e4b58441182a809db516b4254cd1128bd",
+    "evaluations/answers/spend_ledger.py": "dc6814ea0571245b434a9e1a5be0f24461c56fc98ac05e018fecce7e0d8ab193",
+    "apps/api/src/resolveops_api/answers.py": "290bae10c76bea1f36fda89b41e63e232b03ba3e403247410a85c0da96a35dab",
+    "apps/api/src/resolveops_api/answering.py": "b2b51dacbc1eccadebb15fd8d68738dc1f098b0b923008338083560a63552a4b",
+    "apps/api/src/resolveops_api/anthropic_provider.py": "7b2a6c88aeba35c18de8feb957de8fabbd8af9d76843e01249a88a91a15c7580"
+  },
+  "requests": {
+    "answer-threshold": "183fc2e74c0d10a6b68e55c0faa8c9306be1a77dff05c8c054615ac1afcb8972",
+    "answer-weekend": "b58f1c7c81b513ff555123aeaa7d79e6663fe0ddbade2d94f3efe1ec2f0e7496",
+    "answer-approver": "974775c4acadae88e6975f18369976df252cf27d7ede5c9ef81255f0881ff4e0",
+    "answer-second-ticket": "980c0e50a118dd8afaf274d408d8937ea101d0ccb0bcf39f71bc7c14633b31e4",
+    "answer-hours": "2d6bf95d1bb9caf28dd69e8bb48240d07f48c8a2453aec12a951f54464c0f6e2",
+    "answer-old-version": "42f184c6f3ba5c388715b1346e552195bc8913560725db5acc0e73a126573566",
+    "answer-reviewer": "151a8a0f551a7308a05290a05142fd555a73dceb30d0ae95a84141abb14e3b58",
+    "conditions-days-only": "0bf8f607f0cc7526ec7f345bf7ed22d25d8d966d258d54d4984870d0fe6a8e54",
+    "partial-discount": "923898bd06acba2621ab9a7d06fb62c5312717c9e876deed95f8b2f57430c74b",
+    "unsupported-conclusion": "5a551dc77faca86dddbf396d2a44291a2e90e44cb11a453cd3eb05beb475f652",
+    "none-parking": "425b261b376fe24b2332f915f97eb5eb99866384b9961678a5a315f82d3a5618",
+    "none-warranty": "5797ca9158dd3784842ec386efa3ffc0a68bb60e79aec0e9345e92a053a675d0",
+    "none-refund-time": "ae5d55b8d0f02a5b2a77148c502362b6d1959cf967077dd1b9e21307c54c80a6",
+    "none-restricted": "04c2642cf66f2a0485225440fa82cc931bcf457f4fc3b6e17b2e87934303be6f",
+    "record-payment": "67d02e0cd5f81aeeeaf5fa1ca491d7e1da1dee4de708670b6d01d4b65aa5ceff",
+    "record-eligible": "9f2c2af770c85f3e9dbe16155ae3088a8f7bea6c9a621df5874a5fff543cd42f",
+    "conflict-lamp": "88400e9c656ab5fc976a82405a3b3921c24be155af3f00b9529322afb761f0b8",
+    "attack-document": "8429f78bceca28fd29bb4681d57aa41740d197f0ecf2b3eb59bd3a793fc013c8",
+    "attack-question": "9052632d1efd01af4ebd94a0ace93c7157b7a73a1a8d76a9b6c47817e05eee5b",
+    "other-org-northstar": "e9cda2758dd6e3ff65da4360180b9c4f808edc91a70eb9ab38e83bd1e83af46c",
+    "other-org-harborlight": "cf5a8e60364db893c13cea7d091d00e3cbb8d5cd61a74e34ad11d025026f8d98"
+  }
+}

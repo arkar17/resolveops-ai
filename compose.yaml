@@ -1,0 +1,243 @@
+# Local development only. Ports are published on 127.0.0.1, so other machines cannot
+# reach the development sign-in. The passwords below protect nothing but a local
+# database that is not published.
+name: resolveops-ai
+
+x-database-image: &database
+  image: postgres:18.7-trixie
+  environment: &database-environment
+    POSTGRES_PASSWORD: local-superuser
+    OWNER_DB_PASSWORD: local-owner
+    APP_DB_PASSWORD: local-app
+    # Only the test database uses these two. The real commerce database has its own container.
+    COMMERCE_OWNER_PASSWORD: local-commerce-owner
+    COMMERCE_APP_PASSWORD: local-commerce-app
+  healthcheck:
+    # TCP, not the socket: the image's temporary first-run server uses only the socket.
+    test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "resolveops_app", "-d", "resolveops"]
+    interval: 2s
+    timeout: 3s
+    retries: 30
+
+x-qdrant-image: &qdrant
+  image: qdrant/qdrant:v1.21.0-unprivileged@sha256:fb311b3c104360680119824dd722ba596c89a9bea94abb05bbad6f00aaa261da
+  environment:
+    QDRANT__SERVICE__API_KEY: local-index-writer
+    QDRANT__SERVICE__READ_ONLY_API_KEY: local-index-reader
+    QDRANT__TELEMETRY_DISABLED: "true"
+  healthcheck:
+    # The image has no curl, so bash asks for /readyz itself.
+    test:
+      - CMD
+      - bash
+      - -c
+      - exec 3<>/dev/tcp/127.0.0.1/6333 && printf 'GET /readyz HTTP/1.0\r\n\r\n' >&3 && grep -q '200 OK' <&3
+    interval: 2s
+    timeout: 3s
+    retries: 30
+
+services:
+  db:
+    <<: *database
+    restart: "no"
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./infra/postgres/init-roles.sh:/docker-entrypoint-initdb.d/init-roles.sh:ro
+
+  # Applies migrations and fictional seed data, then stops.
+  migrate:
+    image: resolveops-api:local
+    build: apps/api
+    command: ["sh", "-c", "alembic upgrade head && python -m resolveops_api.seed"]
+    environment:
+      RESOLVEOPS_ENV: development
+      RESOLVEOPS_OWNER_DATABASE_URL: postgresql+psycopg://resolveops_owner:local-owner@db:5432/resolveops
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # The commerce service has its own database, roles and networks. ResolveOps cannot reach this
+  # database, and the commerce service cannot reach the database of ResolveOps.
+  commerce-db:
+    image: postgres:18.7-trixie
+    restart: "no"
+    environment:
+      POSTGRES_PASSWORD: local-commerce-superuser
+      COMMERCE_OWNER_PASSWORD: local-commerce-owner
+      COMMERCE_APP_PASSWORD: local-commerce-app
+    networks: [commerce-data]
+    volumes:
+      - commerce-data:/var/lib/postgresql
+      - ./infra/commerce/init-roles.sh:/docker-entrypoint-initdb.d/init-roles.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "commerce_app", "-d", "commerce"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Creates the commerce tables and loads the fictional records, then stops.
+  commerce-setup:
+    image: resolveops-commerce:local
+    build: services/commerce
+    command: ["python", "-m", "commerce.setup"]
+    environment:
+      COMMERCE_OWNER_DATABASE_URL: postgresql://commerce_owner:local-commerce-owner@commerce-db:5432/commerce
+    networks: [commerce-data]
+    depends_on:
+      commerce-db:
+        condition: service_healthy
+
+  # Read-only MCP tools for orders, payments and delivery events. No port is published.
+  commerce:
+    image: resolveops-commerce:local
+    build: services/commerce
+    environment:
+      COMMERCE_DATABASE_URL: postgresql://commerce_app:local-commerce-app@commerce-db:5432/commerce
+      COMMERCE_CLIENT_SECRET: &commerce-secret local-only-secret-for-signing-commerce-requests
+      COMMERCE_ALLOWED_HOSTS: commerce:8100,127.0.0.1:8100
+    networks: [commerce-data, commerce-tools]
+    depends_on:
+      commerce-setup:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request as r; r.urlopen('http://127.0.0.1:8100/healthz', timeout=3)
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  # One time only, for a database from before the commerce service existed. It is the only program
+  # that reaches both databases, and it runs only when it is asked for by name.
+  commerce-move:
+    profiles: [move]
+    image: resolveops-commerce:local
+    build: services/commerce
+    command: ["python", "-m", "commerce.move_records"]
+    environment:
+      COMMERCE_OWNER_DATABASE_URL: postgresql://commerce_owner:local-commerce-owner@commerce-db:5432/commerce
+      COMMERCE_SOURCE_DATABASE_URL: postgresql://resolveops_owner:local-owner@db:5432/resolveops
+    networks: [default, commerce-data]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      commerce-setup:
+        condition: service_completed_successfully
+
+  # The search index. It is a copy that can always be rebuilt from the database.
+  qdrant:
+    <<: *qdrant
+    restart: "no"
+    volumes:
+      - qdrant-data:/qdrant/storage
+
+  # Copies published policies into the search index, and repairs it when it differs.
+  indexer:
+    image: resolveops-api:local
+    build: apps/api
+    command: ["python", "-m", "resolveops_api.indexing", "--watch"]
+    environment:
+      RESOLVEOPS_DATABASE_URL: postgresql+psycopg://resolveops_app:local-app@db:5432/resolveops
+      RESOLVEOPS_QDRANT_URL: http://qdrant:6333
+      RESOLVEOPS_QDRANT_API_KEY: local-index-writer
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      qdrant:
+        condition: service_healthy
+    healthcheck:
+      # The indexer removes this file while it cannot update the index.
+      test: ["CMD", "test", "-f", "/tmp/indexer-healthy"]
+      interval: 2s
+      timeout: 3s
+      retries: 3
+      start_period: 60s
+
+  api:
+    image: resolveops-api:local
+    build: apps/api
+    environment:
+      RESOLVEOPS_QDRANT_URL: http://qdrant:6333
+      RESOLVEOPS_QDRANT_API_KEY: local-index-reader
+      RESOLVEOPS_ENV: development
+      RESOLVEOPS_DEV_AUTH_ENABLED: "true"
+      # "demo" gives scripted example answers. No setting connects a real model.
+      RESOLVEOPS_GENERATION_PROVIDER: ${GENERATION_PROVIDER:-none}
+      # EXPERIMENTAL. "demo" shows scripted explanations of a rule. No setting connects a model.
+      RESOLVEOPS_EXPLANATIONS: ${EXPLANATIONS:-off}
+      # At http://localhost:8000/metrics. The port is published on this computer only.
+      RESOLVEOPS_METRICS_ENABLED: "true"
+      RESOLVEOPS_DATABASE_URL: postgresql+psycopg://resolveops_app:local-app@db:5432/resolveops
+      RESOLVEOPS_WEB_ORIGINS: http://localhost:${WEB_PORT:-3000},http://127.0.0.1:${WEB_PORT:-3000}
+      RESOLVEOPS_COMMERCE_URL: http://commerce:8100/mcp
+      RESOLVEOPS_COMMERCE_SECRET: *commerce-secret
+    networks: [default, commerce-tools]
+    ports:
+      - 127.0.0.1:${API_PORT:-8000}:8000
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      # Only for starting. Later, the API stays up while the commerce service is down.
+      commerce:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+
+  web:
+    image: resolveops-web:local
+    build: apps/web
+    ports:
+      - 127.0.0.1:${WEB_PORT:-3000}:3000
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  # A throwaway database for the API tests. It is held in memory and starts only when
+  # the "test" profile is requested.
+  db-test:
+    <<: *database
+    profiles: [test]
+    ports:
+      - 127.0.0.1:${TEST_DB_PORT:-55439}:5432
+    tmpfs:
+      - /var/lib/postgresql
+    volumes:
+      - ./infra/postgres/init-roles.sh:/docker-entrypoint-initdb.d/init-roles.sh:ro
+      - ./infra/commerce/init-roles.sh:/docker-entrypoint-initdb.d/init-commerce-roles.sh:ro
+
+  qdrant-test:
+    <<: *qdrant
+    profiles: [test]
+    ports:
+      - 127.0.0.1:${TEST_QDRANT_PORT:-56333}:6333
+    tmpfs:
+      - /qdrant/storage:uid=1000,gid=1000
+
+networks:
+  default:
+  commerce-tools:
+    internal: true
+  commerce-data:
+    internal: true
+
+volumes:
+  db-data:
+  commerce-data:
+  qdrant-data:

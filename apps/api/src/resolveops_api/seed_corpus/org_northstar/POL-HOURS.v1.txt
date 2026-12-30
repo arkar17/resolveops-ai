@@ -1,0 +1,5 @@
+Support desk hours
+
+The support desk is staffed from 09:00 to 18:00 in the Asia/Singapore timezone, Monday to Friday. It is closed on dates in the company holiday calendar.
+
+Questions that arrive outside these hours are answered on the next business day.

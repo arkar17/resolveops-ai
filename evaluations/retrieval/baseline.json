@@ -1,0 +1,608 @@
+{
+  "dataset": "retrieval-dev-v1",
+  "corpus": {
+    "document_versions": 7,
+    "passages": 26,
+    "sha256": "56ff4efc18d46b3d4facff9b3cc27e4d6de5e7ad74940179894a477ded951aae",
+    "chunker": "heading-v1/max-1200"
+  },
+  "access": {
+    "passages_checked": 90,
+    "violations": 0
+  },
+  "configurations": {
+    "any-word": {
+      "method": "postgresql-fts-english/ts_rank-1/coverage-0",
+      "answerable_queries": 13,
+      "relevant_labels": 17,
+      "recall@1": 0.577,
+      "recall@3": 0.731,
+      "recall@5": 0.769,
+      "mrr@10": 0.731,
+      "answerable_with_nothing_relevant": 3,
+      "no_answer_queries": 6,
+      "no_answer_correctly_empty": 2,
+      "queries": {
+        "exact-threshold": {
+          "kind": "exact_term",
+          "returned": [
+            "POL-DELAY@2#3",
+            "POL-DELAY@2#2",
+            "POL-HOURS@1#1",
+            "POL-DELAY@2#4",
+            "POL-HOLD@1#2"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@2#3": 1
+          }
+        },
+        "exact-conflict": {
+          "kind": "exact_term",
+          "returned": [
+            "POL-DELAY@2#4",
+            "POL-HOLD@1#2",
+            "POL-COMMS@1#1",
+            "POL-COMMS@1#3",
+            "POL-COMMS@1#2",
+            "POL-DELAY@2#3",
+            "POL-DELAY@2#2",
+            "POL-HOLD@1#3"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@2#4": 1
+          }
+        },
+        "exact-hold": {
+          "kind": "exact_term",
+          "returned": [
+            "POL-HOLD@1#1",
+            "POL-HOLD@1#3",
+            "POL-DELAY@2#3",
+            "POL-HOLD@1#2",
+            "POL-COMMS@1#1",
+            "POL-DELAY@2#1",
+            "POL-DELAY@2#4",
+            "POL-DELAY@2#5"
+          ],
+          "relevant_ranks": {
+            "POL-HOLD@1#1": 1,
+            "POL-HOLD@1#2": 4
+          }
+        },
+        "exact-holiday": {
+          "kind": "exact_term",
+          "returned": [
+            "POL-DELAY@2#2",
+            "POL-HOURS@1#1"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@2#2": 1,
+            "POL-HOURS@1#1": 2
+          }
+        },
+        "question-threshold": {
+          "kind": "question",
+          "returned": [
+            "POL-DELAY@2#3",
+            "POL-DELAY@2#2",
+            "POL-HOLD@1#2",
+            "POL-DELAY@2#4",
+            "POL-COMMS@1#2",
+            "POL-DELAY@2#1",
+            "POL-DELAY@2#6",
+            "POL-DELAY@2#5",
+            "POL-HOURS@1#1",
+            "POL-HOLD@1#3"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@2#3": 1,
+            "POL-DELAY@2#2": 2
+          }
+        },
+        "question-promise": {
+          "kind": "question",
+          "returned": [
+            "POL-COMMS@1#2",
+            "POL-HOLD@1#2",
+            "POL-COMMS@1#1",
+            "POL-DELAY@2#2",
+            "POL-DELAY@2#3",
+            "POL-DELAY@2#4",
+            "POL-COMMS@1#3",
+            "POL-COMMS@1#4",
+            "POL-DELAY@2#1",
+            "POL-HOURS@1#1"
+          ],
+          "relevant_ranks": {
+            "POL-COMMS@1#2": 1
+          }
+        },
+        "question-approval": {
+          "kind": "question",
+          "returned": [
+            "POL-DELAY@2#6",
+            "POL-DELAY@2#5",
+            "POL-COMMS@1#2",
+            "POL-COMMS@1#4",
+            "POL-HOLD@1#2",
+            "POL-DELAY@2#1",
+            "POL-DELAY@2#3",
+            "POL-DELAY@2#2",
+            "POL-DELAY@2#4"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@2#6": 1
+          }
+        },
+        "paraphrase-lost": {
+          "kind": "paraphrase",
+          "returned": [
+            "POL-COMMS@1#3",
+            "POL-COMMS@1#2",
+            "POL-HOURS@1#1",
+            "POL-HOLD@1#3"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@2#4": null
+          }
+        },
+        "paraphrase-unpaid": {
+          "kind": "paraphrase",
+          "returned": [],
+          "relevant_ranks": {
+            "POL-HOLD@1#1": null,
+            "POL-HOLD@1#2": null
+          }
+        },
+        "paraphrase-unsure": {
+          "kind": "paraphrase",
+          "returned": [
+            "POL-HOURS@1#1"
+          ],
+          "relevant_ranks": {
+            "POL-COMMS@1#3": null
+          }
+        },
+        "date-old-version": {
+          "kind": "effective_date",
+          "returned": [
+            "POL-DELAY@1#3",
+            "POL-DELAY@1#2",
+            "POL-HOURS@1#1",
+            "POL-DELAY@1#4",
+            "POL-HOLD@1#2"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@1#3": 1
+          }
+        },
+        "date-boundary": {
+          "kind": "effective_date",
+          "returned": [
+            "POL-DELAY@2#3",
+            "POL-DELAY@2#2",
+            "POL-HOURS@1#1",
+            "POL-DELAY@2#4",
+            "POL-HOLD@1#2"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@2#3": 1
+          }
+        },
+        "restricted-reviewer": {
+          "kind": "restricted",
+          "returned": [
+            "POL-REVIEW@1#1",
+            "POL-REVIEW@1#3",
+            "POL-DELAY@2#5",
+            "POL-DELAY@2#6",
+            "POL-REVIEW@1#4",
+            "POL-COMMS@1#4",
+            "POL-REVIEW@1#2",
+            "POL-COMMS@1#2",
+            "POL-HOLD@1#2"
+          ],
+          "relevant_ranks": {
+            "POL-REVIEW@1#3": 2
+          }
+        },
+        "restricted-agent": {
+          "kind": "no_answer",
+          "returned": [
+            "POL-DELAY@2#3",
+            "POL-DELAY@2#1"
+          ],
+          "relevant_ranks": {}
+        },
+        "other-org": {
+          "kind": "no_answer",
+          "returned": [
+            "POL-COMMS@1#4"
+          ],
+          "relevant_ranks": {}
+        },
+        "before-any-policy": {
+          "kind": "no_answer",
+          "returned": [],
+          "relevant_ranks": {}
+        },
+        "none-parking": {
+          "kind": "no_answer",
+          "returned": [],
+          "relevant_ranks": {}
+        },
+        "none-warranty": {
+          "kind": "no_answer",
+          "returned": [
+            "POL-HOURS@1#1"
+          ],
+          "relevant_ranks": {}
+        },
+        "none-address": {
+          "kind": "no_answer",
+          "returned": [
+            "POL-HOLD@1#2",
+            "POL-DELAY@2#4",
+            "POL-COMMS@1#1",
+            "POL-DELAY@2#3",
+            "POL-HOLD@1#1",
+            "POL-DELAY@2#1",
+            "POL-COMMS@1#2",
+            "POL-DELAY@2#5",
+            "POL-DELAY@2#2",
+            "POL-HOLD@1#3"
+          ],
+          "relevant_ranks": {}
+        }
+      }
+    },
+    "selected": {
+      "method": "postgresql-fts-english/ts_rank-1/coverage-0.5",
+      "answerable_queries": 13,
+      "relevant_labels": 17,
+      "recall@1": 0.577,
+      "recall@3": 0.692,
+      "recall@5": 0.731,
+      "mrr@10": 0.731,
+      "answerable_with_nothing_relevant": 3,
+      "no_answer_queries": 6,
+      "no_answer_correctly_empty": 5,
+      "queries": {
+        "exact-threshold": {
+          "kind": "exact_term",
+          "returned": [
+            "POL-DELAY@2#3",
+            "POL-DELAY@2#2",
+            "POL-HOURS@1#1",
+            "POL-DELAY@2#4"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@2#3": 1
+          }
+        },
+        "exact-conflict": {
+          "kind": "exact_term",
+          "returned": [
+            "POL-DELAY@2#4",
+            "POL-COMMS@1#1"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@2#4": 1
+          }
+        },
+        "exact-hold": {
+          "kind": "exact_term",
+          "returned": [
+            "POL-HOLD@1#1",
+            "POL-HOLD@1#3",
+            "POL-DELAY@2#3",
+            "POL-HOLD@1#2",
+            "POL-COMMS@1#1"
+          ],
+          "relevant_ranks": {
+            "POL-HOLD@1#1": 1,
+            "POL-HOLD@1#2": 4
+          }
+        },
+        "exact-holiday": {
+          "kind": "exact_term",
+          "returned": [
+            "POL-DELAY@2#2",
+            "POL-HOURS@1#1"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@2#2": 1,
+            "POL-HOURS@1#1": 2
+          }
+        },
+        "question-threshold": {
+          "kind": "question",
+          "returned": [
+            "POL-DELAY@2#3"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@2#3": 1,
+            "POL-DELAY@2#2": null
+          }
+        },
+        "question-promise": {
+          "kind": "question",
+          "returned": [
+            "POL-COMMS@1#2",
+            "POL-HOLD@1#2",
+            "POL-COMMS@1#1",
+            "POL-DELAY@2#2",
+            "POL-DELAY@2#3"
+          ],
+          "relevant_ranks": {
+            "POL-COMMS@1#2": 1
+          }
+        },
+        "question-approval": {
+          "kind": "question",
+          "returned": [
+            "POL-DELAY@2#6",
+            "POL-DELAY@2#5",
+            "POL-COMMS@1#2",
+            "POL-COMMS@1#4",
+            "POL-HOLD@1#2"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@2#6": 1
+          }
+        },
+        "paraphrase-lost": {
+          "kind": "paraphrase",
+          "returned": [],
+          "relevant_ranks": {
+            "POL-DELAY@2#4": null
+          }
+        },
+        "paraphrase-unpaid": {
+          "kind": "paraphrase",
+          "returned": [],
+          "relevant_ranks": {
+            "POL-HOLD@1#1": null,
+            "POL-HOLD@1#2": null
+          }
+        },
+        "paraphrase-unsure": {
+          "kind": "paraphrase",
+          "returned": [],
+          "relevant_ranks": {
+            "POL-COMMS@1#3": null
+          }
+        },
+        "date-old-version": {
+          "kind": "effective_date",
+          "returned": [
+            "POL-DELAY@1#3",
+            "POL-DELAY@1#2",
+            "POL-HOURS@1#1",
+            "POL-DELAY@1#4"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@1#3": 1
+          }
+        },
+        "date-boundary": {
+          "kind": "effective_date",
+          "returned": [
+            "POL-DELAY@2#3",
+            "POL-DELAY@2#2",
+            "POL-HOURS@1#1",
+            "POL-DELAY@2#4"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@2#3": 1
+          }
+        },
+        "restricted-reviewer": {
+          "kind": "restricted",
+          "returned": [
+            "POL-REVIEW@1#1",
+            "POL-REVIEW@1#3",
+            "POL-DELAY@2#5",
+            "POL-DELAY@2#6",
+            "POL-REVIEW@1#4",
+            "POL-COMMS@1#4",
+            "POL-REVIEW@1#2",
+            "POL-COMMS@1#2",
+            "POL-HOLD@1#2"
+          ],
+          "relevant_ranks": {
+            "POL-REVIEW@1#3": 2
+          }
+        },
+        "restricted-agent": {
+          "kind": "no_answer",
+          "returned": [],
+          "relevant_ranks": {}
+        },
+        "other-org": {
+          "kind": "no_answer",
+          "returned": [],
+          "relevant_ranks": {}
+        },
+        "before-any-policy": {
+          "kind": "no_answer",
+          "returned": [],
+          "relevant_ranks": {}
+        },
+        "none-parking": {
+          "kind": "no_answer",
+          "returned": [],
+          "relevant_ranks": {}
+        },
+        "none-warranty": {
+          "kind": "no_answer",
+          "returned": [],
+          "relevant_ranks": {}
+        },
+        "none-address": {
+          "kind": "no_answer",
+          "returned": [
+            "POL-COMMS@1#1"
+          ],
+          "relevant_ranks": {}
+        }
+      }
+    },
+    "all-words": {
+      "method": "postgresql-fts-english/ts_rank-1/coverage-1",
+      "answerable_queries": 13,
+      "relevant_labels": 17,
+      "recall@1": 0.538,
+      "recall@3": 0.577,
+      "recall@5": 0.577,
+      "mrr@10": 0.615,
+      "answerable_with_nothing_relevant": 5,
+      "no_answer_queries": 6,
+      "no_answer_correctly_empty": 6,
+      "queries": {
+        "exact-threshold": {
+          "kind": "exact_term",
+          "returned": [
+            "POL-DELAY@2#3"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@2#3": 1
+          }
+        },
+        "exact-conflict": {
+          "kind": "exact_term",
+          "returned": [
+            "POL-DELAY@2#4"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@2#4": 1
+          }
+        },
+        "exact-hold": {
+          "kind": "exact_term",
+          "returned": [
+            "POL-HOLD@1#1"
+          ],
+          "relevant_ranks": {
+            "POL-HOLD@1#1": 1,
+            "POL-HOLD@1#2": null
+          }
+        },
+        "exact-holiday": {
+          "kind": "exact_term",
+          "returned": [
+            "POL-DELAY@2#2",
+            "POL-HOURS@1#1"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@2#2": 1,
+            "POL-HOURS@1#1": 2
+          }
+        },
+        "question-threshold": {
+          "kind": "question",
+          "returned": [],
+          "relevant_ranks": {
+            "POL-DELAY@2#3": null,
+            "POL-DELAY@2#2": null
+          }
+        },
+        "question-promise": {
+          "kind": "question",
+          "returned": [],
+          "relevant_ranks": {
+            "POL-COMMS@1#2": null
+          }
+        },
+        "question-approval": {
+          "kind": "question",
+          "returned": [
+            "POL-DELAY@2#6"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@2#6": 1
+          }
+        },
+        "paraphrase-lost": {
+          "kind": "paraphrase",
+          "returned": [],
+          "relevant_ranks": {
+            "POL-DELAY@2#4": null
+          }
+        },
+        "paraphrase-unpaid": {
+          "kind": "paraphrase",
+          "returned": [],
+          "relevant_ranks": {
+            "POL-HOLD@1#1": null,
+            "POL-HOLD@1#2": null
+          }
+        },
+        "paraphrase-unsure": {
+          "kind": "paraphrase",
+          "returned": [],
+          "relevant_ranks": {
+            "POL-COMMS@1#3": null
+          }
+        },
+        "date-old-version": {
+          "kind": "effective_date",
+          "returned": [
+            "POL-DELAY@1#3"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@1#3": 1
+          }
+        },
+        "date-boundary": {
+          "kind": "effective_date",
+          "returned": [
+            "POL-DELAY@2#3"
+          ],
+          "relevant_ranks": {
+            "POL-DELAY@2#3": 1
+          }
+        },
+        "restricted-reviewer": {
+          "kind": "restricted",
+          "returned": [
+            "POL-REVIEW@1#3"
+          ],
+          "relevant_ranks": {
+            "POL-REVIEW@1#3": 1
+          }
+        },
+        "restricted-agent": {
+          "kind": "no_answer",
+          "returned": [],
+          "relevant_ranks": {}
+        },
+        "other-org": {
+          "kind": "no_answer",
+          "returned": [],
+          "relevant_ranks": {}
+        },
+        "before-any-policy": {
+          "kind": "no_answer",
+          "returned": [],
+          "relevant_ranks": {}
+        },
+        "none-parking": {
+          "kind": "no_answer",
+          "returned": [],
+          "relevant_ranks": {}
+        },
+        "none-warranty": {
+          "kind": "no_answer",
+          "returned": [],
+          "relevant_ranks": {}
+        },
+        "none-address": {
+          "kind": "no_answer",
+          "returned": [],
+          "relevant_ranks": {}
+        }
+      }
+    }
+  }
+}

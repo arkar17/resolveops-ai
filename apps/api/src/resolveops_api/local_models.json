@@ -1,0 +1,20 @@
+{
+  "granite-4.2-8b": {
+    "repository": "ibm-granite/granite-4.2-8b-GGUF",
+    "revision": "40810e10af3567962da08f06a982d795f4238bd5",
+    "file": "granite-4.2-8b-Q4_K_M.gguf",
+    "bytes": 5347917952,
+    "sha256": "16a9369d0805f80b7377d25d87f937a90c05dc04ad79173a52001e42c9aab311",
+    "licence": "Apache-2.0",
+    "sampling": { "temperature": 1.0, "top_p": 0.95, "top_k": 0, "min_p": 0.0, "presence_penalty": 0.0 }
+  },
+  "qwen3.5-4b": {
+    "repository": "ggml-org/Qwen3.5-4B-GGUF",
+    "revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "file": "Qwen3.5-4B-Q4_K_M.gguf",
+    "bytes": 3032091584,
+    "sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+    "licence": "Apache-2.0",
+    "sampling": { "temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0.0, "presence_penalty": 0.0 }
+  }
+}

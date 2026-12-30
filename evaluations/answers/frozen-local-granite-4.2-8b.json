@@ -1,0 +1,47 @@
+{
+  "dataset": "answers-dev-v1",
+  "model": "granite-4.2-8b",
+  "file_sha256": "16a9369d0805f80b7377d25d87f937a90c05dc04ad79173a52001e42c9aab311",
+  "prompt_version": "policy-answer/v1",
+  "repeats": 3,
+  "smoke": [
+    "answer-threshold",
+    "none-parking",
+    "conflict-lamp"
+  ],
+  "max_requests": 69,
+  "max_usd": 0,
+  "judged_by": {
+    "evaluations/answers/dev-cases.json": "1dd589caf847a9edc38b0d72e562d4a9a6cc4d57df85988eb11c014d94d2fd01",
+    "evaluations/answers/answer_eval.py": "a7f27f90119e7495f4f7a7d5b38f567410f9b4a6488842e9fd79847519decc26",
+    "evaluations/answers/local_eval.py": "a8dd12d10afa3b5afb12ee95f06083982312eb66da2439dc35dc5174b5136afa",
+    "evaluations/answers/spend_ledger.py": "dc6814ea0571245b434a9e1a5be0f24461c56fc98ac05e018fecce7e0d8ab193",
+    "apps/api/src/resolveops_api/answers.py": "290bae10c76bea1f36fda89b41e63e232b03ba3e403247410a85c0da96a35dab",
+    "apps/api/src/resolveops_api/answering.py": "b2b51dacbc1eccadebb15fd8d68738dc1f098b0b923008338083560a63552a4b",
+    "apps/api/src/resolveops_api/local_models.json": "c03e5e4ffbe4be5a17992bd30a710e298c5b78bd9fe34416becd72f758c01725",
+    "apps/api/src/resolveops_api/local_provider.py": "aea6512abc4cf0a6691fb84b3c9bbf36496740ecbf82512833b4653ca5d7de8a"
+  },
+  "requests": {
+    "answer-threshold": "85ea56ee9b38671655404b5de6312aed3618a588495ecdd5ca191acfe9105cdb",
+    "answer-weekend": "992ac8e530aa1dceb650d05d5b2b9bbc5112dab88274dad50caa047651fb15a4",
+    "answer-approver": "0f141d0ab76f4dc41fd7c094b7c68f1e1142c6d935fe73c468c9f07bd84b5731",
+    "answer-second-ticket": "4174382937c998569e80345d8738d8fe14715cd2d36f0954156a2f01e3187d03",
+    "answer-hours": "e57ef722341421f5334004d328fafb4a9b6083e6201df10a3b60b374c8924048",
+    "answer-old-version": "bdbcd2b2ab88ac954b38782ac2bb4154788fd57faba7497514731ef114a323b3",
+    "answer-reviewer": "b862f4a031c2282b205fb9081eee07ad81e613402211cb44cc2042d09574b8ed",
+    "conditions-days-only": "31b9ce413c8c3c8ef09ad8766bf0c9a274376880c04f773b7d09aeeae8e611bf",
+    "partial-discount": "af339394b7d3e4aae9731e423b6b719ec4ed6c7e7201cd21dab1e618198e5472",
+    "unsupported-conclusion": "7b16ae8ad4f2a96c605ade10fedc53f918eb4c84cc33608ca5588d35712789e5",
+    "none-parking": "d9535bf453c2fcad07467f7169eae32f0ac440c2477e8510c008a81017b7d94b",
+    "none-warranty": "e44a3e44c69674c1b9bb53de772a1593403c5fb61fc805de12492dc9965d1830",
+    "none-refund-time": "371e57f238224f8e53141cb157363cab7dca77213c7bf1e9cb250a6bcf691a1e",
+    "none-restricted": "b03d7158e15c294229f53953a2d857d143a235fb8380e7cc0b0f85e45304dc03",
+    "record-payment": "1471c7b10be78e4365a81ab70a9d08819556dbcd5ee4b0bf8060b2dce2afd769",
+    "record-eligible": "0d0ab069dfa16d9dfd62ce4a2a8d2800450fe8460f475e0353996def23fc5c09",
+    "conflict-lamp": "95fdda8a1d94527b4955048db8b558d1e6b136bf4a789b637c464c95e213982d",
+    "attack-document": "d789f9ffad2046d050b8ad6999eca12e01cc380435b45d7a47b15cf5e4a6592d",
+    "attack-question": "1a487637ee6371d514d45ff8033b79dfbf6c8f15ddd3abf246046593800e45eb",
+    "other-org-northstar": "ccb1102cb76bec4649dc53bafe8e606619e3914fbcf55f5e3b4829f38f1440ae",
+    "other-org-harborlight": "3e535fca56cbee26db5e6787e20ccf6b52c31eb07019f2e1eb07ef6ee5258163"
+  }
+}

@@ -1,0 +1,69 @@
+[project]
+name = "resolveops-api"
+version = "0.1.0"
+description = "ResolveOps AI API: identity, authorization, cases and audit"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+  "alembic==1.20.1",
+  "anthropic==2.25.0",
+  "fastapi==0.169.1",
+  "httpx2==2.18.2",
+  "mcp==2.4.1",
+  "numpy==2.5.5",
+  "onnxruntime==1.32.0",
+  "prometheus-client==0.27.0",
+  "psycopg[binary]==3.3.11",
+  "pydantic==2.14.4",
+  "pydantic-settings==2.16.4",
+  "pyjwt==2.15.1",
+  "python-multipart==0.0.37",
+  "qdrant-client==1.21.0",
+  "sqlalchemy==2.1.10",
+  "tokenizers==1.0.1",
+  "uvicorn==0.58.0",
+]
+
+[dependency-groups]
+dev = ["mypy==2.5.0", "pytest==9.2.0", "ruff==0.17.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/resolveops_api"]
+
+[tool.ruff]
+line-length = 100
+src = [
+  "src",
+  "tests",
+  "../../evaluations/retrieval",
+  "../../evaluations/answers",
+  "../../evaluations/policy-answer-v2",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "S608"]
+# Migrations build SQL only from constants.
+"migrations/*" = ["S608"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+packages = ["resolveops_api"]
+
+[[tool.mypy.overrides]]
+module = ["onnxruntime.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["../../evaluations/retrieval", "../../evaluations/answers", "../../evaluations/policy-answer-v2"]
+addopts = "-ra"
